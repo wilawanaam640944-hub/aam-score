@@ -21,8 +21,7 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);min
 .header-logo{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;background:#fff;border-radius:13px;font-family:'Prompt',sans-serif;font-weight:900;font-size:17px;color:var(--primary);margin-bottom:10px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .header h1{font-family:'Prompt',sans-serif;font-size:22px;font-weight:800;color:#fff}
 .header p{font-size:13px;color:rgba(255,255,255,.65);margin-top:4px}
-.screen{display:none}
-.screen.active{display:block}
+.screen{display:none}.screen.active{display:block}
 .search-wrap{max-width:460px;margin:0 auto;padding:28px 16px}
 .search-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:30px 24px;text-align:center}
 .search-card h2{font-family:'Prompt',sans-serif;font-size:19px;font-weight:700;color:var(--primary);margin-bottom:6px}
@@ -45,13 +44,11 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);min
 .emp-name{font-family:'Prompt',sans-serif;font-size:16px;font-weight:700;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .emp-meta{font-size:13px;color:var(--muted);margin-top:3px}
 .emp-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;background:#eff6ff;color:var(--secondary);padding:3px 10px;border-radius:20px;border:1px solid #bfdbfe;margin-top:5px}
-.score-hero{border-radius:var(--r);padding:24px 20px 20px;text-align:center;margin-bottom:14px;border:2px solid transparent}
-.score-label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.score-number{font-family:'Prompt',sans-serif;font-size:82px;font-weight:900;line-height:1;margin:6px 0}
-.score-bar-wrap{background:rgba(0,0,0,.10);border-radius:20px;height:9px;margin:12px 24px 8px;overflow:hidden}
+.score-hero{border-radius:var(--r);padding:28px 20px 24px;text-align:center;margin-bottom:14px;border:2px solid transparent}
+.score-label{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.score-number{font-family:'Prompt',sans-serif;font-size:88px;font-weight:900;line-height:1;margin:4px 0}
+.score-bar-wrap{background:rgba(0,0,0,.10);border-radius:20px;height:10px;margin:14px 24px 0;overflow:hidden}
 .score-bar{height:100%;border-radius:20px;transition:width 1s cubic-bezier(.34,1.56,.64,1)}
-.score-grade{font-size:15px;font-weight:700;margin-top:6px}
-.score-deduct{font-size:13px;margin-top:4px;opacity:.75}
 .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
 .sum-card{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:12px 8px;text-align:center}
 .sum-val{font-family:'Prompt',sans-serif;font-size:24px;font-weight:800}
@@ -74,23 +71,20 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);min
 .deduct-key{color:var(--muted);font-weight:600}
 .deduct-val{font-weight:700;font-family:'Prompt',sans-serif}
 .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
-.badge-a{background:#dcfce7;color:#15803d}
-.badge-b{background:#fef9c3;color:#a16207}
-.badge-c{background:#ffedd5;color:#c2410c}
-.badge-d{background:#fee2e2;color:#b91c1c}
+.badge-green{background:#dcfce7;color:#15803d}
+.badge-yellow{background:#fef9c3;color:#a16207}
+.badge-red{background:#fee2e2;color:#b91c1c}
 .footer{text-align:center;padding:16px;font-size:11px;color:var(--muted)}
 @media(max-width:360px){.summary-grid{grid-template-columns:repeat(2,1fr)}.score-number{font-size:68px}}
 </style>
 </head>
 <body>
-
 <div class="header" id="mainHeader">
   <button class="back-btn" id="backBtn" onclick="goBack()">← กลับ</button>
   <div class="header-logo">AAM</div>
   <h1>AAM Score Checker</h1>
   <p id="headerSub">ระบบตรวจสอบคะแนนพนักงาน</p>
 </div>
-
 <div class="screen active" id="screenSearch">
   <div class="search-wrap">
     <div class="search-card">
@@ -111,307 +105,147 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);min
     </div>
   </div>
 </div>
-
 <div class="screen" id="screenResult">
   <div class="result-wrap">
-    <div class="emp-card"     id="empCard"></div>
-    <div class="score-hero"   id="scoreHero"></div>
+    <div class="emp-card" id="empCard"></div>
+    <div class="score-hero" id="scoreHero"></div>
     <div class="summary-grid" id="summaryGrid"></div>
     <div class="sec-title">รายละเอียดการลา</div>
-    <div class="leave-list"   id="leaveList"></div>
+    <div class="leave-list" id="leaveList"></div>
     <div class="sec-title">สรุปการคำนวณ</div>
-    <div class="deduct-card"  id="deductCard"></div>
+    <div class="deduct-card" id="deductCard"></div>
     <div class="footer">ข้อมูลคำนวณจาก Google Sheet อัตโนมัติ — แก้ไขใน Sheet แล้วค้นหาใหม่เพื่อดูคะแนนล่าสุด</div>
   </div>
 </div>
-
 <script>
-// ============================================================
-//  CONFIG
-// ============================================================
-// GAS Web App URL — ใช้เดิมที่มีอยู่แล้ว
-const GAS_URL   = 'https://script.google.com/macros/s/AKfycbxhF7fxRU7aDTgoi-zBMcd3PWHNFCwmPpzlv0hcqa2-tp7K8CDeIzaR2vjFy4KTEKIi/exec';
-const SHEET_ID  = '1ZzfdQ8s5GLVtpYppUP1_1C1hR4ym0ISB6-xK9wDXvaE';
-const SHEET_NAME= 'ฉบับ1';   // ชื่อ tab จากภาพ
-
-// ============================================================
-//  Leave types (ตรงกับ header จริงในภาพ)
-// ============================================================
-const LEAVE_TYPES = [
-  { key:'vacation',  pts:0,   icon:'🌴', color:'#059669', bg:'#d1fae5', label:'พักร้อน',              hdr:[/พักร้อน/i] },
-  { key:'personal',  pts:3,   icon:'📋', color:'#2563eb', bg:'#dbeafe', label:'ลากิจ',                 hdr:[/ลากิจ/i] },
-  { key:'sickDoc',   pts:0.5, icon:'🏥', color:'#0891b2', bg:'#cffafe', label:'ป่วย (มีใบแพทย์)',      hdr:[/ป่วย.*มีใบ/i,/ป่วยมีใบ/i] },
-  { key:'sickNoDoc', pts:2,   icon:'🤒', color:'#ea580c', bg:'#ffedd5', label:'ป่วย (ไม่มีใบแพทย์)',   hdr:[/ป่วย.*ไม่มีใบ/i,/ป่วยไม่มีใบ/i] },
-  { key:'maternity', pts:0.5, icon:'👶', color:'#7c3aed', bg:'#ede9fe', label:'ลาคลอด',                hdr:[/คลอด/i,/maternity/i] },
-  { key:'paternity', pts:3,   icon:'👨‍👩‍👧',color:'#b45309',bg:'#fef3c7', label:'ช่วยภรรยาคลอด',         hdr:[/ช่วยภรรยา/i,/paternity/i] },
-  { key:'ordain',    pts:3,   icon:'🙏', color:'#be185d', bg:'#fce7f3', label:'ลาบวช',                 hdr:[/ลาบวช/i] },
-  { key:'late',      pts:1,   icon:'⏰', color:'#d97706', bg:'#fef9c3', label:'สาย',                   hdr:[/^สาย$/i] },
-  { key:'accident',  pts:0,   icon:'⚠️', color:'#6b7280', bg:'#f3f4f6', label:'อุบัติเหตุในงาน',       hdr:[/อุบัติเหตุ/i] },
-  { key:'absent',    pts:5,   icon:'❌', color:'#dc2626', bg:'#fee2e2', label:'ขาดงาน',                hdr:[/ขาดงาน/i] },
-  { key:'punish',    pts:5,   icon:'🚫', color:'#7f1d1d', bg:'#fef2f2', label:'ลงโทษ',                 hdr:[/ลงโทษ/i] },
+const GAS_URL='https://script.google.com/macros/s/AKfycbxhF7fxRU7aDTgoi-zBMcd3PWHNFCwmPpzlv0hcqa2-tp7K8CDeIzaR2vjFy4KTEKIi/exec';
+const SHEET_ID='1ZzfdQ8s5GLVtpYppUP1_1C1hR4ym0ISB6-xK9wDXvaE';
+const SHEET_NAME='ฉบับ1';
+const LEAVE_TYPES=[
+  {key:'vacation',pts:0,icon:'🌴',color:'#059669',bg:'#d1fae5',label:'พักร้อน',hdr:[/พักร้อน/i]},
+  {key:'personal',pts:3,icon:'📋',color:'#2563eb',bg:'#dbeafe',label:'ลากิจ',hdr:[/ลากิจ/i]},
+  {key:'sickDoc',pts:0.5,icon:'🏥',color:'#0891b2',bg:'#cffafe',label:'ป่วย (มีใบแพทย์)',hdr:[/ป่วย.*มีใบ/i,/ป่วยมีใบ/i]},
+  {key:'sickNoDoc',pts:2,icon:'🤒',color:'#ea580c',bg:'#ffedd5',label:'ป่วย (ไม่มีใบแพทย์)',hdr:[/ป่วย.*ไม่มีใบ/i,/ป่วยไม่มีใบ/i]},
+  {key:'maternity',pts:0.5,icon:'👶',color:'#7c3aed',bg:'#ede9fe',label:'ลาคลอด',hdr:[/คลอด/i]},
+  {key:'paternity',pts:3,icon:'👨‍👩‍👧',color:'#b45309',bg:'#fef3c7',label:'ช่วยภรรยาคลอด',hdr:[/ช่วยภรรยา/i]},
+  {key:'ordain',pts:3,icon:'🙏',color:'#be185d',bg:'#fce7f3',label:'ลาบวช',hdr:[/ลาบวช/i]},
+  {key:'late',pts:1,icon:'⏰',color:'#d97706',bg:'#fef9c3',label:'สาย',hdr:[/^สาย$/i]},
+  {key:'accident',pts:0,icon:'⚠️',color:'#6b7280',bg:'#f3f4f6',label:'อุบัติเหตุในงาน',hdr:[/อุบัติเหตุ/i]},
+  {key:'absent',pts:5,icon:'❌',color:'#dc2626',bg:'#fee2e2',label:'ขาดงาน',hdr:[/ขาดงาน/i]},
+  {key:'punish',pts:5,icon:'🚫',color:'#7f1d1d',bg:'#fef2f2',label:'ลงโทษ',hdr:[/ลงโทษ/i]},
 ];
-
-const WEIGHT_TABLE = [
-  [0.5,0.053],[1,0.105],[1.5,0.158],[2,0.211],[2.5,0.263],[3,0.316],
-  [3.5,0.368],[4,0.421],[4.5,0.474],[5,0.526],[5.5,0.579],[6,0.632],
-  [6.5,0.684],[7,0.737],[7.5,0.789],[8,0.842],[8.5,0.895],[9,0.947],[9.5,1]
-];
-
-function getWeight(pts) {
-  if (pts <= 0) return 0;
-  if (pts >= 9.5) return 1;
-  let prev = null;
-  for (let [p,w] of WEIGHT_TABLE) {
-    if (pts === p) return w;
-    if (pts < p) {
-      if (!prev) return +(pts/0.5*0.053).toFixed(4);
-      let t=(pts-prev[0])/(p-prev[0]);
-      return +(prev[1]+t*(w-prev[1])).toFixed(4);
-    }
-    prev=[p,w];
-  }
-  return 1;
-}
+const WEIGHT_TABLE=[[0.5,0.053],[1,0.105],[1.5,0.158],[2,0.211],[2.5,0.263],[3,0.316],[3.5,0.368],[4,0.421],[4.5,0.474],[5,0.526],[5.5,0.579],[6,0.632],[6.5,0.684],[7,0.737],[7.5,0.789],[8,0.842],[8.5,0.895],[9,0.947],[9.5,1]];
 function fmt(n){n=parseFloat(n)||0;return n%1===0?n:parseFloat(n.toFixed(2))}
-
-function buildColMap(headers) {
-  const map = {};
-  const INFO = {
-    empId:   [/รหัส.*พนัก/i,/^รหัส$/i],
-    empName: [/ชื่อ\s*-\s*นามสกุล/i,/ชื่อ.*นามสกุล/i],
-    prefix:  [/คำนำหน้า/i],
-    fname:   [/^ชื่อ$/i],
-    lname:   [/^นามสกุล$/i],
-    dept:    [/แผนก/i],
-    pos:     [/ตำแหน่ง/i],
-  };
-  for (let [field,pats] of Object.entries(INFO)) {
-    for (let h of headers) {
-      if (!map[field] && pats.some(p=>p.test(h.trim()))) map[field]=h;
-    }
-  }
-  for (let lt of LEAVE_TYPES) {
-    for (let h of headers) {
-      if (!map[lt.key] && lt.hdr.some(p=>p.test(h.trim()))) map[lt.key]=h;
-    }
-  }
+function getScoreStyle(p){
+  if(p<=18)return{heroBg:'linear-gradient(135deg,#f0fdf4,#dcfce7)',heroBorder:'#86efac',scoreColor:'#15803d',barColor:'#22c55e',badgeCls:'badge-green'};
+  if(p<=20)return{heroBg:'linear-gradient(135deg,#fffbeb,#fef3c7)',heroBorder:'#fcd34d',scoreColor:'#a16207',barColor:'#f59e0b',badgeCls:'badge-yellow'};
+  return{heroBg:'linear-gradient(135deg,#fff5f5,#fee2e2)',heroBorder:'#fca5a5',scoreColor:'#b91c1c',barColor:'#ef4444',badgeCls:'badge-red'};
+}
+function buildColMap(headers){
+  const map={};
+  const INFO={empId:[/รหัส.*พนัก/i,/^รหัส$/i],empName:[/ชื่อ\s*-\s*นามสกุล/i,/ชื่อ.*นามสกุล/i],prefix:[/คำนำหน้า/i],fname:[/^ชื่อ$/i],lname:[/^นามสกุล$/i],dept:[/แผนก/i],pos:[/ตำแหน่ง/i]};
+  for(let[field,pats]of Object.entries(INFO))for(let h of headers)if(!map[field]&&pats.some(p=>p.test(h.trim())))map[field]=h;
+  for(let lt of LEAVE_TYPES)for(let h of headers)if(!map[lt.key]&&lt.hdr.some(p=>p.test(h.trim())))map[lt.key]=h;
   return map;
 }
-
-// ============================================================
-//  JSONP via GAS (ไม่มีปัญหา CORS ไม่ว่าจะเปิดจาก file:// หรือ https://)
-// ============================================================
-function fetchViaGAS(empId) {
-  return new Promise((resolve, reject) => {
-    const cbName = '_cb_' + Date.now();
-    const timeout = setTimeout(() => {
-      cleanup();
-      reject(new Error('Timeout — GAS ไม่ตอบกลับ'));
-    }, 15000);
-
-    function cleanup() {
-      clearTimeout(timeout);
-      delete window[cbName];
-      const s = document.getElementById('_jsonp_s');
-      if (s) s.remove();
-    }
-
-    window[cbName] = function(data) {
-      cleanup();
-      resolve(data);
-    };
-
-    const params = new URLSearchParams({
-      action: 'getData',
-      empId:  empId,
-      sheetName: SHEET_NAME,
-      callback: cbName,
-    });
-    const s = document.createElement('script');
-    s.id  = '_jsonp_s';
-    s.src = GAS_URL + '?' + params.toString();
-    s.onerror = () => { cleanup(); reject(new Error('โหลด GAS ไม่สำเร็จ — ตรวจสอบ Deploy URL')); };
+function fetchViaGAS(empId){
+  return new Promise((resolve,reject)=>{
+    const cbName='_cb_'+Date.now();
+    const timeout=setTimeout(()=>{cleanup();reject(new Error('Timeout'))},15000);
+    function cleanup(){clearTimeout(timeout);delete window[cbName];document.getElementById('_jsonp_s')?.remove()}
+    window[cbName]=function(data){cleanup();resolve(data)};
+    const params=new URLSearchParams({action:'getData',empId,sheetName:SHEET_NAME,callback:cbName});
+    const s=document.createElement('script');
+    s.id='_jsonp_s';s.src=GAS_URL+'?'+params.toString();
+    s.onerror=()=>{cleanup();reject(new Error('GAS error'))};
     document.body.appendChild(s);
   });
 }
-
-// ============================================================
-//  Fallback: fetch โดยตรงผ่าน gviz (ใช้ได้เมื่อเปิดจาก https://)
-// ============================================================
-async function fetchViaDirect(empId) {
-  const urls = [
+async function fetchViaDirect(empId){
+  const urls=[
     `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}&t=${Date.now()}`,
     `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&t=${Date.now()}`,
   ];
-  for (let url of urls) {
-    const res  = await fetch(url);
-    if (!res.ok) continue;
-    const text = await res.text();
-    const json = JSON.parse(text.replace(/^[^(]+\(/,'').replace(/\);\s*$/,''));
-    if (!json.table?.rows?.length) continue;
-    const cols = json.table.cols.map(c=>(c.label||c.id||'').trim());
-    const rows = json.table.rows
-      .filter(r=>r.c?.some(cell=>cell&&(cell.v??cell.f??'')!==''))
-      .map(r=>Object.fromEntries(cols.map((c,i)=>[c,r.c[i]?String(r.c[i].v??r.c[i].f??'').trim():''])));
-    const colMap = buildColMap(cols);
-    if (!colMap.empId) continue;
-    const empRows = rows.filter(r=>String(r[colMap.empId]??'').trim()===empId);
-    return { empRows, colMap, cols };
+  for(let url of urls){
+    const res=await fetch(url);if(!res.ok)continue;
+    const text=await res.text();
+    const json=JSON.parse(text.replace(/^[^(]+\(/,'').replace(/\);\s*$/,''));
+    if(!json.table?.rows?.length)continue;
+    const cols=json.table.cols.map(c=>(c.label||c.id||'').trim());
+    const rows=json.table.rows.filter(r=>r.c?.some(cell=>cell&&(cell.v??cell.f??'')!=='')).map(r=>Object.fromEntries(cols.map((c,i)=>[c,r.c[i]?String(r.c[i].v??r.c[i].f??'').trim():''])));
+    const colMap=buildColMap(cols);
+    if(!colMap.empId)continue;
+    const empRows=rows.filter(r=>String(r[colMap.empId]??'').trim()===empId);
+    return{empRows,colMap};
   }
   throw new Error('ไม่สามารถโหลดข้อมูลได้');
 }
-
-// ============================================================
-//  SEARCH — ลอง GAS ก่อน, fallback direct
-// ============================================================
-async function searchEmployee() {
-  const empId = document.getElementById('empIdInput').value.trim();
-  if (!empId) { showErr('กรุณากรอกรหัสพนักงาน'); return; }
-
-  document.getElementById('loadingBox').style.display = 'block';
-  document.getElementById('errorBox').style.display   = 'none';
-
-  try {
-    let empRows, colMap;
-
-    // ลอง JSONP ผ่าน GAS
-    try {
-      const gasData = await fetchViaGAS(empId);
-      if (gasData.status === 'ok' && gasData.empRows) {
-        empRows = gasData.empRows;
-        colMap  = gasData.colMap;
-      } else if (gasData.status === 'notfound') {
-        document.getElementById('loadingBox').style.display = 'none';
-        showErr(`ไม่พบรหัสพนักงาน "${empId}" ในระบบ`);
-        return;
-      } else {
-        throw new Error(gasData.message || 'GAS error');
-      }
-    } catch(gasErr) {
-      // Fallback: direct gviz (ใช้ได้เมื่อเปิดจาก https://)
-      const result = await fetchViaDirect(empId);
-      empRows = result.empRows;
-      colMap  = result.colMap;
-    }
-
-    document.getElementById('loadingBox').style.display = 'none';
-
-    if (!empRows || empRows.length === 0) {
-      showErr(`ไม่พบรหัสพนักงาน "${empId}" ในระบบ`);
-      return;
-    }
-    renderResult(empRows, colMap, empId);
-
-  } catch(e) {
-    document.getElementById('loadingBox').style.display = 'none';
-    showErr('โหลดข้อมูลไม่สำเร็จ: ' + e.message +
-      '<br><small style="font-weight:400">ถ้าเปิดจากไฟล์ในเครื่อง ให้อัพโหลดไฟล์นี้ไปที่ Google Drive หรือ Netlify Drop แล้วเปิดจาก URL แทน</small>');
-  }
+async function searchEmployee(){
+  const empId=document.getElementById('empIdInput').value.trim();
+  if(!empId){showErr('กรุณากรอกรหัสพนักงาน');return}
+  document.getElementById('loadingBox').style.display='block';
+  document.getElementById('errorBox').style.display='none';
+  try{
+    let empRows,colMap;
+    try{
+      const gasData=await fetchViaGAS(empId);
+      if(gasData.status==='ok'&&gasData.empRows){empRows=gasData.empRows;colMap=gasData.colMap}
+      else if(gasData.status==='notfound'){document.getElementById('loadingBox').style.display='none';showErr(`ไม่พบรหัสพนักงาน "${empId}"`);return}
+      else throw new Error(gasData.message||'GAS error');
+    }catch(gasErr){const result=await fetchViaDirect(empId);empRows=result.empRows;colMap=result.colMap}
+    document.getElementById('loadingBox').style.display='none';
+    if(!empRows||empRows.length===0){showErr(`ไม่พบรหัสพนักงาน "${empId}"`);return}
+    renderResult(empRows,colMap,empId);
+  }catch(e){document.getElementById('loadingBox').style.display='none';showErr('โหลดข้อมูลไม่สำเร็จ: '+e.message)}
 }
-
-function showErr(msg) {
-  const el = document.getElementById('errorBox');
-  el.innerHTML = '⚠️ ' + msg;
-  el.style.display = 'block';
-}
-
-// ============================================================
-//  RENDER
-// ============================================================
-function renderResult(empRows, colMap, empId) {
-  const r = empRows[0];
-  let empName = r[colMap.empName] || '';
-  if (!empName) {
-    const pre=r[colMap.prefix]||'', fn=r[colMap.fname]||'', ln=r[colMap.lname]||'';
-    empName = [pre,fn,ln].filter(Boolean).join(' ');
-  }
-  if (!empName) empName='—';
-  const dept   = r[colMap.dept]||'—';
-  const pos    = r[colMap.pos] ||'—';
-  const initial= empName.replace(/^(นาย|น\.ส\.|นาง|ด\.ช\.|ด\.ญ\.)\s*/i,'').trim()[0]||'?';
-
-  // Totals
+function showErr(msg){const el=document.getElementById('errorBox');el.innerHTML='⚠️ '+msg;el.style.display='block'}
+function renderResult(empRows,colMap,empId){
+  const r=empRows[0];
+  let empName=r[colMap.empName]||'';
+  if(!empName){const pre=r[colMap.prefix]||'',fn=r[colMap.fname]||'',ln=r[colMap.lname]||'';empName=[pre,fn,ln].filter(Boolean).join(' ')}
+  if(!empName)empName='—';
+  const dept=r[colMap.dept]||'—',pos=r[colMap.pos]||'—';
+  const initial=empName.replace(/^(นาย|น\.ส\.|นาง|ด\.ช\.|ด\.ญ\.)\s*/i,'').trim()[0]||'?';
   const totals={};
   LEAVE_TYPES.forEach(lt=>totals[lt.key]=0);
-  for (let row of empRows) {
-    for (let lt of LEAVE_TYPES) {
-      if (colMap[lt.key]) totals[lt.key]+=parseFloat(row[colMap[lt.key]]||0)||0;
-    }
-  }
-
-  // Score calc
+  for(let row of empRows)for(let lt of LEAVE_TYPES)if(colMap[lt.key])totals[lt.key]+=parseFloat(row[colMap[lt.key]]||0)||0;
   let totalPts=0;
   LEAVE_TYPES.forEach(lt=>{totalPts+=totals[lt.key]*lt.pts});
-  const weight=getWeight(totalPts);
-  const deduct=+(weight*100).toFixed(2);
-  const score =Math.max(0,+(100-deduct).toFixed(2));
-
-  let scoreColor,heroBg,heroBorder,barColor,grade;
-  if      (score>=90){scoreColor='#15803d';heroBg='linear-gradient(135deg,#f0fdf4,#dcfce7)';heroBorder='#86efac';barColor='#22c55e';grade='A — ดีเยี่ยม 🌟'}
-  else if (score>=75){scoreColor='#a16207';heroBg='linear-gradient(135deg,#fffbeb,#fef3c7)';heroBorder='#fcd34d';barColor='#f59e0b';grade='B — ดี 👍'}
-  else if (score>=60){scoreColor='#c2410c';heroBg='linear-gradient(135deg,#fff7ed,#ffedd5)';heroBorder='#fdba74';barColor='#f97316';grade='C — พอใช้ ⚠️'}
-  else               {scoreColor='#b91c1c';heroBg='linear-gradient(135deg,#fff5f5,#fee2e2)';heroBorder='#fca5a5';barColor='#ef4444';grade='D — ต้องปรับปรุง ❗'}
-
-  document.getElementById('empCard').innerHTML=`
-    <div class="emp-avatar">${initial}</div>
-    <div class="emp-info">
-      <div class="emp-name">${empName}</div>
-      <div class="emp-meta">${dept} · ${pos}</div>
-      <div class="emp-badge">🆔 ${empId}</div>
-    </div>`;
-
+  totalPts=parseFloat(totalPts.toFixed(3));
+  const{heroBg,heroBorder,scoreColor,barColor,badgeCls}=getScoreStyle(totalPts);
+  document.getElementById('empCard').innerHTML=`<div class="emp-avatar">${initial}</div><div class="emp-info"><div class="emp-name">${empName}</div><div class="emp-meta">${dept} · ${pos}</div><div class="emp-badge">🆔 ${empId}</div></div>`;
   const hero=document.getElementById('scoreHero');
   hero.style.cssText=`background:${heroBg};border-color:${heroBorder}`;
-  hero.innerHTML=`
-    <div class="score-label" style="color:${scoreColor}">คะแนนรวม</div>
-    <div class="score-number" style="color:${scoreColor}">${score}</div>
-    <div class="score-bar-wrap"><div class="score-bar" id="sBar" style="width:0%;background:linear-gradient(90deg,${barColor}99,${barColor})"></div></div>
-    <div class="score-grade" style="color:${scoreColor}">${grade}</div>
-    <div class="score-deduct" style="color:${scoreColor}">หักไป ${deduct} คะแนน (แต้มรวม ${fmt(totalPts)} แต้ม)</div>`;
-  setTimeout(()=>{const b=document.getElementById('sBar');if(b)b.style.width=score+'%'},80);
-
+  const barPct=Math.min(100,totalPts/30*100);
+  hero.innerHTML=`<div class="score-label" style="color:${scoreColor}">แต้มรวม</div><div class="score-number" style="color:${scoreColor}">${fmt(totalPts)}</div><div class="score-bar-wrap"><div class="score-bar" id="sBar" style="width:0%;background:linear-gradient(90deg,${barColor}99,${barColor})"></div></div>`;
+  setTimeout(()=>{const b=document.getElementById('sBar');if(b)b.style.width=barPct+'%'},80);
   const totalLeave=LEAVE_TYPES.reduce((a,lt)=>a+totals[lt.key],0);
   document.getElementById('summaryGrid').innerHTML=`
     <div class="sum-card"><div class="sum-val" style="color:var(--primary)">${fmt(totalLeave)}</div><div class="sum-lbl">วันลา รวม</div></div>
     <div class="sum-card"><div class="sum-val" style="color:var(--red)">${fmt(totals.absent)}</div><div class="sum-lbl">ขาดงาน</div></div>
     <div class="sum-card"><div class="sum-val" style="color:#d97706">${fmt(totals.late)}</div><div class="sum-lbl">มาสาย</div></div>
     <div class="sum-card"><div class="sum-val" style="color:#0891b2">${fmt((totals.sickDoc||0)+(totals.sickNoDoc||0))}</div><div class="sum-lbl">ลาป่วย รวม</div></div>`;
-
   let leaveHtml='',anyLeave=false;
-  for (let lt of LEAVE_TYPES){
+  for(let lt of LEAVE_TYPES){
     const days=totals[lt.key]||0,pts=days*lt.pts;
     if(days>0)anyLeave=true;
-    leaveHtml+=`<div class="leave-row ${days>0?'has-data':''}" style="--row-color:${lt.color};${days===0?'opacity:0.5':''}">
-      <div class="leave-icon-box" style="background:${lt.bg};color:${lt.color}">${lt.icon}</div>
-      <div class="leave-text">
-        <div class="leave-name" style="color:${days>0?lt.color:'var(--text)'}">${lt.label}</div>
-        <div class="leave-sub">${lt.pts} แต้ม/วัน${pts>0?` · <b style="color:${lt.color}">หัก ${fmt(pts)} แต้ม</b>`:'· ไม่หักคะแนน'}</div>
-      </div>
-      <div class="leave-right"><div class="leave-days" style="color:${days>0?lt.color:'var(--muted)'}">${fmt(days)}</div><div class="leave-unit">วัน</div></div>
-    </div>`;
+    leaveHtml+=`<div class="leave-row ${days>0?'has-data':''}" style="--row-color:${lt.color};${days===0?'opacity:0.5':''}"><div class="leave-icon-box" style="background:${lt.bg};color:${lt.color}">${lt.icon}</div><div class="leave-text"><div class="leave-name" style="color:${days>0?lt.color:'var(--text)'}">${lt.label}</div><div class="leave-sub">${lt.pts} แต้ม/วัน${pts>0?` · <b style="color:${lt.color}">หัก ${fmt(pts)} แต้ม</b>`:'· ไม่หักคะแนน'}</div></div><div class="leave-right"><div class="leave-days" style="color:${days>0?lt.color:'var(--muted)'}">${fmt(days)}</div><div class="leave-unit">วัน</div></div></div>`;
   }
   if(!anyLeave)leaveHtml=`<div style="text-align:center;padding:32px;color:var(--muted);font-size:14px"><div style="font-size:36px;margin-bottom:8px">✅</div>ไม่มีประวัติการลา</div>`;
   document.getElementById('leaveList').innerHTML=leaveHtml;
-
-  const cls=score>=90?'badge-a':score>=75?'badge-b':score>=60?'badge-c':'badge-d';
   let dRows='';
   LEAVE_TYPES.filter(lt=>totals[lt.key]>0).forEach(lt=>{
-    dRows+=`<div class="deduct-row"><span class="deduct-key">${lt.icon} ${lt.label} (${fmt(totals[lt.key])} วัน × ${lt.pts})</span><span class="deduct-val" style="color:${lt.color}">−${fmt(totals[lt.key]*lt.pts)}</span></div>`;
+    dRows+=`<div class="deduct-row"><span class="deduct-key">${lt.icon} ${lt.label} (${fmt(totals[lt.key])} วัน × ${lt.pts})</span><span class="deduct-val" style="color:${lt.color}">+${fmt(totals[lt.key]*lt.pts)}</span></div>`;
   });
   if(!dRows)dRows=`<div class="deduct-row"><span class="deduct-key">ไม่มีการหักคะแนน</span><span class="deduct-val" style="color:#059669">0</span></div>`;
-  dRows+=`
-    <div class="deduct-row"><span class="deduct-key">แต้มรวม</span><span class="deduct-val" style="color:var(--orange)">${fmt(totalPts)} แต้ม</span></div>
-    <div class="deduct-row"><span class="deduct-key">น้ำหนักจากตาราง (×${weight})</span><span class="deduct-val" style="color:var(--red)">−${deduct}%</span></div>
-    <div class="deduct-row"><span style="font-weight:700;font-size:15px">คะแนนสุดท้าย</span><span><span class="badge ${cls}" style="font-size:15px">${score}</span></span></div>`;
+  dRows+=`<div class="deduct-row"><span style="font-weight:700;font-size:15px">แต้มรวมทั้งหมด</span><span><span class="badge ${badgeCls}" style="font-size:15px">${fmt(totalPts)} แต้ม</span></span></div>`;
   document.getElementById('deductCard').innerHTML=dRows;
-
   document.getElementById('screenSearch').classList.remove('active');
   document.getElementById('screenResult').classList.add('active');
   document.getElementById('backBtn').style.display='inline-flex';
   document.getElementById('headerSub').textContent=empName;
   window.scrollTo(0,0);
 }
-
 function goBack(){
   document.getElementById('screenResult').classList.remove('active');
   document.getElementById('screenSearch').classList.add('active');
